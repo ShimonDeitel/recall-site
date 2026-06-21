@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall — Remember what people care about</title>
+<meta name="description" content="Recall keeps a card per person with the little facts that matter, and gently nudges you when details start to drift. On-device, private, no account required.">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-2:#f5f5f7;
+    --card:#ffffff;
+    --text:#1d1d1f;
+    --muted:#6e6e73;
+    --line:rgba(0,0,0,0.10);
+    --accent:#007AFF;
+    --shadow:0 1px 3px rgba(0,0,0,0.06),0 8px 24px rgba(0,0,0,0.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000;
+      --bg-2:#1c1c1e;
+      --card:#1c1c1e;
+      --text:#f5f5f7;
+      --muted:#98989d;
+      --line:rgba(255,255,255,0.12);
+      --accent:#007AFF;
+      --shadow:0 1px 3px rgba(0,0,0,0.5),0 8px 24px rgba(0,0,0,0.4);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;}
+  h1,h2,h3{letter-spacing:-0.02em;line-height:1.1;margin:0;}
+
+  /* Hero */
+  .hero{padding:96px 0 80px;text-align:center;}
+  .mark{
+    width:84px;height:84px;margin:0 auto 28px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:20px;
+  }
+  .wordmark{
+    font-size:clamp(44px,8vw,68px);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .subtitle{
+    font-size:clamp(19px,3.4vw,24px);
+    color:var(--muted);
+    font-weight:500;
+    margin:0 0 22px;
+  }
+  .valueprop{
+    font-size:clamp(17px,2.6vw,20px);
+    color:var(--text);
+    max-width:620px;
+    margin:0 auto 36px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--accent);
+    color:#ffffff;
+    font-size:17px;
+    font-weight:600;
+    padding:14px 26px;
+    border-radius:14px;
+    transition:opacity .2s ease;
+  }
+  .pill:hover{opacity:.88;text-decoration:none;}
+  .pill svg{display:block;}
+  .hint{display:block;margin-top:16px;font-size:14px;color:var(--muted);}
+
+  /* Feature blocks */
+  .eyebrow{
+    text-align:center;
+    color:var(--accent);
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    margin:0 0 12px;
+  }
+  .section-title{
+    text-align:center;
+    font-size:clamp(28px,5vw,40px);
+    font-weight:700;
+    margin:0 auto 14px;
+    max-width:680px;
+  }
+  .section-lede{
+    text-align:center;
+    color:var(--muted);
+    font-size:18px;
+    max-width:620px;
+    margin:0 auto 56px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .feature{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px 26px;
+    box-shadow:var(--shadow);
+  }
+  .feature .icon{
+    width:44px;height:44px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:12px;
+    background:var(--bg-2);
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  .feature h3{font-size:19px;font-weight:600;margin-bottom:8px;}
+  .feature p{margin:0;color:var(--muted);font-size:15.5px;}
+
+  /* Comparison */
+  .compare{background:var(--bg-2);}
+  .table{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    max-width:680px;
+    margin:0 auto;
+  }
+  .trow{
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1fr;
+    align-items:center;
+    padding:18px 22px;
+    border-bottom:1px solid var(--line);
+    font-size:15.5px;
+  }
+  .trow:last-child{border-bottom:none;}
+  .thead{
+    font-weight:600;
+    background:var(--bg-2);
+  }
+  .thead .price{font-weight:500;color:var(--muted);font-size:13px;display:block;}
+  .col-c{text-align:center;}
+  .feat-name{color:var(--text);}
+  .check{color:var(--accent);}
+  .dash{color:var(--muted);}
+  .note{text-align:center;color:var(--muted);font-size:14.5px;margin:26px auto 0;max-width:560px;}
+
+  /* Footer */
+  footer{
+    border-top:1px solid var(--line);
+    padding:46px 0 56px;
+  }
+  .foot-inner{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;
+  }
+  .foot-links{display:flex;flex-wrap:wrap;gap:24px;font-size:15px;}
+  .foot-links a{color:var(--muted);}
+  .foot-links a:hover{color:var(--accent);}
+  .copyright{color:var(--muted);font-size:14px;}
+
+  @media (max-width:760px){
+    section{padding:64px 0;}
+    .grid{grid-template-columns:1fr;}
+    .trow{grid-template-columns:1.4fr .8fr .8fr;padding:16px;font-size:14.5px;}
+    .foot-inner{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <div class="mark" aria-hidden="true">
+        <!-- App mark: a person card with a small remembered detail -->
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recall app mark">
+          <rect x="6" y="9" width="36" height="30" rx="7" stroke="#007AFF" stroke-width="2.5"/>
+          <circle cx="17" cy="20" r="4.2" stroke="#007AFF" stroke-width="2.5"/>
+          <path d="M11 31c0-3.6 2.9-6 6-6s6 2.4 6 6" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="28" y1="18" x2="37" y2="18" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="28" y1="24" x2="35" y2="24" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+          <line x1="28" y1="30" x2="37" y2="30" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+        </svg>
+      </div>
+      <h1 class="wordmark">Recall</h1>
+      <p class="subtitle">Remember what people care about</p>
+      <p class="valueprop">A card for every person with the little facts that matter — and a gentle nudge before the details drift away.</p>
+      <a class="pill" href="#" aria-label="Download Recall on the App Store">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.05 12.7c-.02-2.07 1.69-3.06 1.77-3.11-.97-1.41-2.47-1.6-3-1.62-1.27-.13-2.49.75-3.13.75-.65 0-1.65-.73-2.71-.71-1.39.02-2.68.81-3.4 2.06-1.45 2.52-.37 6.24 1.04 8.28.69 1 1.51 2.12 2.58 2.08 1.04-.04 1.43-.67 2.69-.67 1.25 0 1.6.67 2.7.65 1.11-.02 1.82-1.02 2.5-2.02.79-1.16 1.11-2.28 1.13-2.34-.02-.01-2.17-.83-2.19-3.28zM15.1 5.7c.57-.7.96-1.66.85-2.62-.83.03-1.83.55-2.43 1.24-.53.62-1 1.6-.87 2.54.92.07 1.87-.47 2.45-1.16z"/>
+        </svg>
+        Download on the App Store
+      </a>
+      <span class="hint">Free to use. No account needed.</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">Keep the details that make people feel known</h2>
+      <p class="section-lede">No feeds. No contacts permission. Just the small things worth remembering, kept gently up to date.</p>
+      <div class="grid">
+
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+          </div>
+          <h3>A card per person</h3>
+          <p>Add anyone, then jot quick facts — loves jazz, hates cilantro, started a new job. Rich, searchable notes, not just a contact.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>
+            </svg>
+          </div>
+          <h3>Notices the drift</h3>
+          <p>Recall sees when a person has gone quiet — "you haven't updated Sarah in 18 months" — and surfaces who could use a check-in.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/>
+            </svg>
+          </div>
+          <h3>A quiet nudge</h3>
+          <p>An optional weekly reminder helps you reach out before a detail slips. Everything stays calm, manual, and on your terms.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="compare">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="section-title">Free to use. Pro when you want more.</h2>
+      <p class="section-lede">The core app is free forever. Recall Pro is a single one-time purchase — no subscription, ever.</p>
+
+      <div class="table" role="table" aria-label="Free versus Pro comparison">
+        <div class="trow thead" role="row">
+          <div role="columnheader">Feature</div>
+          <div class="col-c" role="columnheader">Free</div>
+          <div class="col-c" role="columnheader">Pro<span class="price">$0.99 one-time</span></div>
+        </div>
+        <div class="trow" role="row">
+          <div class="feat-name" role="cell">People you can add</div>
+          <div class="col-c" role="cell">Up to 10</div>
+          <div class="col-c check" role="cell">Unlimited</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="feat-name" role="cell">Unlimited facts per person</div>
+          <div class="col-c check" role="cell" aria-label="Included">Yes</div>
+          <div class="col-c check" role="cell" aria-label="Included">Yes</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="feat-name" role="cell">Drift reminders &amp; check-in list</div>
+          <div class="col-c dash" role="cell" aria-label="Not included">—</div>
+          <div class="col-c check" role="cell" aria-label="Included">Yes</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="feat-name" role="cell">Tags</div>
+          <div class="col-c dash" role="cell" aria-label="Not included">—</div>
+          <div class="col-c check" role="cell" aria-label="Included">Yes</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="feat-name" role="cell">Search by name, fact or tag</div>
+          <div class="col-c dash" role="cell" aria-label="Not included">—</div>
+          <div class="col-c check" role="cell" aria-label="Included">Yes</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="feat-name" role="cell">Share a person's notes</div>
+          <div class="col-c dash" role="cell" aria-label="Not included">—</div>
+          <div class="col-c check" role="cell" aria-label="Included">Yes</div>
+        </div>
+      </div>
+      <p class="note">Pro unlocks small conveniences on top of the free core — it never gates what makes Recall useful.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:s0533495227@gmail.com">Support</a>
+      </div>
+      <div class="copyright">Copyright 2026 Shimon Deitel. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
